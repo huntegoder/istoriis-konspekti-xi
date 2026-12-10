@@ -205,6 +205,56 @@ tbody th { color: var(--rust); font-weight: 750; font-variant-numeric: tabular-n
 }
 .scoring-note { color: var(--muted); font-size: .875rem; margin-top: .75rem; }
 
+
+.lesson-link.crusades-link {
+  color: var(--green-deep);
+  margin-bottom: .45rem;
+  border: 1px solid var(--line);
+  font-weight: 750;
+}
+.crusades-overview { display: grid; gap: .85rem; max-width: 52rem; }
+.article-body .crusades-overview .crusades-card {
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  break-inside: avoid;
+}
+.crusades-card-head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .45rem .75rem;
+  margin-bottom: .65rem;
+}
+.crusades-card-head h3 { margin: 0; }
+.crusades-years {
+  padding: .15rem .55rem;
+  border-radius: .3rem;
+  background: var(--mint);
+  color: var(--rust);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.crusades-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem 1.15rem;
+  margin: 0;
+}
+.crusades-details dt { color: var(--green); font-weight: 750; }
+.crusades-details dd { margin: .12rem 0 0; }
+.crusades-note {
+  margin: .75rem 0 0;
+  padding-top: .5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .875rem;
+}
+@media (max-width: 43rem) {
+  .crusades-details { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
@@ -878,8 +928,68 @@ const georgiaTests = [
 ];
 
 
+const crusadesOverview = {
+  "id": "world-crusades",
+  "kind": "overview",
+  "short": "ჯვაროსნული ლაშქრობები",
+  "title": "ჯვაროსნული ლაშქრობები I–VIII",
+  "metadata": "მსოფლიოს ისტორია · XI კლასის სახელმძღვანელო, გვ. 83–122",
+  "campaigns": [
+    {
+      "number": "I",
+      "years": "1096–1099",
+      "cause": "ბიზანტიის იმპერატორმა ალექსი I კომნენოსმა თურქ-სელჩუკთა წინააღმდეგ დასავლეთს დახმარება სთხოვა. 1095 წელს კლერმონის კრებაზე პაპმა ურბან II-მ იერუსალიმისა და უფლის საფლავის დასაბრუნებლად ლაშქრობისკენ მოუწოდა.",
+      "result": "1099 წლის 15 ივლისს ჯვაროსნებმა იერუსალიმი აიღეს. ლაშქრობის შედეგად შეიქმნა იერუსალიმის სამეფო, ედესისა და ტრიპოლის საგრაფოები და ანტიოქიის სამთავრო."
+    },
+    {
+      "number": "II",
+      "years": "1145–1149",
+      "cause": "1144 წელს მუსლიმმა მმართველმა ზენგიმ ედესა აიღო. ამის შემდეგ პაპმა ევგენიუს III-მ ახალი ლაშქრობა გამოაცხადა. საფრანგეთისა და გერმანიის მთავარი ძალები 1147 წელს დაიძრნენ.",
+      "result": "ჯვაროსნებმა ედესა ვერ დაიბრუნეს. 1148 წელს დამასკოს აღებაც ვერ შეძლეს და ლაშქრობა მარცხით დასრულდა."
+    },
+    {
+      "number": "III",
+      "years": "1189–1192",
+      "cause": "1187 წელს ეგვიპტის სულთანმა სალაჰ ად-დინმა ჯვაროსნები ჰატინთან დაამარცხა და იერუსალიმი აიღო. ახალი ლაშქრობის მიზანი ქალაქისა და დაკარგული ტერიტორიების დაბრუნება იყო.",
+      "result": "ჯვაროსნებმა 1191 წელს აკრა აიღეს. რიჩარდ I ლომგულისა და სალაჰ ად-დინის ზავით იერუსალიმი სულთანს დარჩა, ქრისტიან მომლოცველებსა და ვაჭრებს კი ქალაქში შესვლა შეეძლოთ. იერუსალიმის სამეფოს ცენტრი აკრა გახდა."
+    },
+    {
+      "number": "IV",
+      "years": "1202–1204",
+      "cause": "პაპმა ინოკენტი III-მ იერუსალიმის დასაბრუნებლად ლაშქრობა წამოიწყო და პირველ სამიზნედ ეგვიპტე შეარჩიეს. ვენეციელების ვალმა ჯვაროსნები ჯერ ზარაზე მიიყვანა, ბიზანტიის ტახტისთვის ბრძოლაში ჩარევამ კი კონსტანტინოპოლისკენ გადაახვევინა.",
+      "result": "1204 წელს ჯვაროსნებმა კონსტანტინოპოლი აიღეს და გაძარცვეს. შეიქმნა ლათინთა იმპერია. 1261 წელს ნიკეის იმპერიამ კონსტანტინოპოლი დაიბრუნა და ბიზანტიის იმპერია აღადგინა."
+    },
+    {
+      "number": "V",
+      "years": "1217–1221",
+      "cause": "ინოკენტი III-ისა და ჰონორიუს III-ის დროს ახალი ლაშქრობა იერუსალიმის დასაბრუნებლად მოეწყო. წმინდა მიწაზე პირველმა ძალებმა მიზანს ვერ მიაღწიეს, შემდეგ კი ჯვაროსნებმა ეგვიპტის პორტ დამიეტაზე შეტევა გადაწყვიტეს.",
+      "result": "1219 წელს ჯვაროსნებმა დამიეტა აიღეს. 1221 წელს ეგვიპტელებთან დამარცხების შემდეგ პორტის დატოვება მოუწიათ. იერუსალიმის დაბრუნება ვერ მოხერხდა."
+    },
+    {
+      "number": "VI",
+      "years": "1228–1229",
+      "cause": "საღვთო რომის იმპერატორმა ფრიდრიხ II-მ ჯვაროსნული ლაშქრობის ფიცი დადო. იზაბელა ბრიენელზე ქორწინებით მან იერუსალიმის მეფის ტიტულიც მიიღო და ქალაქის დასაბრუნებლად გაემგზავრა.",
+      "result": "1229 წელს იაფაში ფრიდრიხ II ეგვიპტის სულთან ალ-ქამილს შეუთანხმდა. ქრისტიანებს ათი წლით გადაეცათ იერუსალიმი, ბეთლემი, ნაზარეთი და სხვა ქალაქები. იერუსალიმი ჯვაროსნებმა 1244 წელს საბოლოოდ დაკარგეს."
+    },
+    {
+      "number": "VII",
+      "years": "1249–1254",
+      "cause": "1244 წელს მონღოლთაგან დევნილმა ხორეზმელებმა იერუსალიმი აიღეს. 1245 წელს ლიონის კრებაზე პაპმა ახალი ლაშქრობა გამოაცხადა. საფრანგეთის მეფე ლუი IX-მ ეგვიპტეს შეუტია.",
+      "result": "1249 წელს ჯვაროსნებმა დამიეტა აიღეს, მაგრამ ეგვიპტეში დამარცხდნენ და ქალაქი დაკარგეს. ლუი IX ტყვედ ჩავარდა და გამოსასყიდის გადახდის შემდეგ გაათავისუფლეს. იერუსალიმი ვერ დაიბრუნეს.",
+      "note": "ლუი IX-ის ჯარი 1248 წელს კვიპროსზე გამოზამთრდა. წიგნი VII ლაშქრობას 1249–1254 წლებით ათარიღებს."
+    },
+    {
+      "number": "VIII",
+      "years": "1270–1291",
+      "cause": "ლუი IX-მ 1267 წელს იერუსალიმის დასაბრუნებლად ახალი ლაშქრობა გამოაცხადა. მან ჯერ ტუნისში წასვლა გადაწყვიტა, რადგან იმედოვნებდა, რომ ტუნისის მმართველს გააქრისტიანებდა და მოკავშირედ გაიხდიდა.",
+      "result": "ტუნისში ეპიდემიამ ლუი IX იმსხვერპლა. მისმა ძმამ, შარლ ანჟუელმა, ტუნისის მმართველთან ზავი დადო. 1289 წელს ტრიპოლი დაეცა, 1291 წელს კი ეგვიპტის სულთანმა ალ-აშრაფმა აკრა აიღო.",
+      "note": "წიგნის სათაურში მითითებულია 1270–1291. ტუნისის კამპანია 1270 წელს გაიმართა, 1291 წელს აკრის დაცემა კი მთლიანად ჯვაროსნული ომების დასასრულად ითვლება."
+    }
+  ]
+};
+
 const subjects = [
-  { ...world, tests: worldTests },
+  { ...world, tests: worldTests, overview: crusadesOverview },
   { ...georgia, tests: georgiaTests },
 ];
 
@@ -1233,6 +1343,7 @@ const sections = [
 ];
 const pages = subjects.flatMap(subject => [
   ...subject.lessons.map(lesson => ({ ...lesson, subject })),
+  ...(subject.overview ? [{ ...subject.overview, subject }] : []),
   ...subject.tests.map((test, index) => ({
     ...test,
     subject,
@@ -1311,6 +1422,12 @@ function renderNav(current) {
     if (current.id === test.id) link.setAttribute("aria-current", "page");
     return link;
   });
+  const overview = current.subject.overview;
+  if (overview) {
+    const link = pageLink(overview.short + " I–VIII", overview.id, "lesson-link test-link crusades-link");
+    if (current.id === overview.id) link.setAttribute("aria-current", "page");
+    chapterLinks.unshift(link);
+  }
   lessonNav.replaceChildren(
     ...chapterLinks,
     element("p", "საცდელი ტესტები", "test-nav-title"),
@@ -1334,18 +1451,42 @@ function jumpNavigation() {
   return nav;
 }
 
+function buildCrusadesOverview(campaigns) {
+  const list = element("div", "", "crusades-overview");
+  for (const campaign of campaigns) {
+    const card = element("section", "", "crusades-card");
+    const heading = element("h3", campaign.number + " ჯვაროსნული ლაშქრობა");
+    const cardHeader = element("div", "", "crusades-card-head");
+    cardHeader.append(heading, element("span", campaign.years, "crusades-years"));
+    const details = element("dl", "", "crusades-details");
+    for (const [label, value] of [["დაწყების მიზეზი", campaign.cause], ["შედეგი", campaign.result]]) {
+      const entry = element("div");
+      entry.append(element("dt", label), element("dd", value));
+      details.append(entry);
+    }
+    card.append(cardHeader, details);
+    if (campaign.note) card.append(element("p", campaign.note, "crusades-note"));
+    list.append(card);
+  }
+  return list;
+}
+
 function render() {
   const current = pages.find(page => "#" + page.id === location.hash) || pages[0];
   const isTest = current.kind === "test";
-  const subjectPages = pages.filter(page => page.subject === current.subject);
+  const isOverview = current.kind === "overview";
+  const subjectPages = pages.filter(page => page.subject === current.subject && page.kind !== "overview");
   const index = subjectPages.indexOf(current);
   renderNav(current);
 
   const header = element("header", "", "article-head");
-  const metadata = isTest ? current.subject.title : "გაკვეთილი " + current.number + " · გვ. " + current.pages;
+  const metadata = current.metadata ?? (isTest ? current.subject.title : "გაკვეთილი " + current.number + " · გვ. " + current.pages);
   header.append(element("p", metadata, "metadata"), element("h2", current.title));
   const body = element("div", "", "article-body");
-  if (isTest) {
+  if (isOverview) {
+    body.append(buildCrusadesOverview(current.campaigns));
+    article.replaceChildren(header, body);
+  } else if (isTest) {
     body.append(assessmentFor(current));
     article.replaceChildren(header, body);
   } else {
@@ -1356,11 +1497,15 @@ function render() {
   const previous = subjectPages[index - 1];
   const next = subjectPages[index + 1];
   sequence.replaceChildren();
-  if (previous) sequence.append(pageLink(previous.kind === "test" ? "წინა ტესტი" : "წინა გაკვეთილი", previous.id));
-  if (next) {
-    let label = "შემდეგი გაკვეთილი";
-    if (next.kind === "test") label = isTest ? "შემდეგი ტესტი" : "პირველი საცდელი ტესტი";
-    sequence.append(pageLink(label, next.id, "next"));
+  if (isOverview) {
+    sequence.append(pageLink("გაკვეთილებზე დაბრუნება", current.subject.lessons[0].id));
+  } else {
+    if (previous) sequence.append(pageLink(previous.kind === "test" ? "წინა ტესტი" : "წინა გაკვეთილი", previous.id));
+    if (next) {
+      let label = "შემდეგი გაკვეთილი";
+      if (next.kind === "test") label = isTest ? "შემდეგი ტესტი" : "პირველი საცდელი ტესტი";
+      sequence.append(pageLink(label, next.id, "next"));
+    }
   }
   document.title = current.short + " · History conspects XI";
 }
